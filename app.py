@@ -5,6 +5,13 @@ import streamlit as st
 import tensorflow as tf
 from tensorflow.keras.layers import DepthwiseConv2D
 
+
+@st.cache_resource
+def load_my_model():
+    return tf.keras.models.load_model('keras_model_fixed.h5')
+
+model = load_my_model()
+
 def classify_waste(img):
     np.set_printoptions(suppress=True)
     try:
